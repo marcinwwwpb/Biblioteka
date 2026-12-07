@@ -1,1 +1,46 @@
-<p>book-form works!</p>
+<h2>{{ editingBook ? 'Edytuj książkę' : 'Dodaj książkę' }}</h2>
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <label>Tytuł <input formControlName="tytul" /></label>
+  @if (form.controls.tytul.touched && form.controls.tytul.invalid) {
+    <p class="error">Podaj tytuł zawierający od 2 do 150 znaków.</p>
+  }
+  <label>Imię autora <input formControlName="imie" /></label>
+  @if (form.controls.imie.touched && form.controls.imie.invalid) {
+    <p class="error">Podaj imię autora (maksymalnie 80 znaków).</p>
+  }
+  <label>Nazwisko autora <input formControlName="nazwisko" /></label>
+  @if (form.controls.nazwisko.touched && form.controls.nazwisko.invalid) {
+    <p class="error">Podaj nazwisko autora (maksymalnie 100 znaków).</p>
+  }
+  <label>ISBN <input formControlName="isbn" inputmode="numeric" /></label>
+  @if (form.controls.isbn.touched && form.controls.isbn.invalid) {
+    <p class="error">ISBN musi zawierać 10 lub 13 cyfr.</p>
+  }
+  <label>Gatunek
+    <select formControlName="gatunek">
+      <option value="">Wybierz gatunek</option>
+      @if (editingBook && !['Fantasy', 'Kryminał', 'Horror', 'Obyczajowa', 'Reportaż', 'Romans', 'Thriller', 'Inny'].includes(editingBook.gatunek)) {
+        <option [value]="editingBook.gatunek">{{ editingBook.gatunek }}</option>
+      }
+      @for (gatunek of ['Fantasy', 'Kryminał', 'Horror', 'Obyczajowa', 'Reportaż', 'Romans', 'Thriller', 'Inny']; track gatunek) {
+        <option [value]="gatunek">{{ gatunek }}</option>
+      }
+    </select>
+  </label>
+  @if (form.controls.gatunek.touched && form.controls.gatunek.invalid) {
+    <p class="error">Wybierz gatunek.</p>
+  }
+  <label>Liczba stron <input type="number" formControlName="liczbaStron" min="1" max="10000" step="1" /></label>
+  @if (form.controls.liczbaStron.touched && form.controls.liczbaStron.invalid) {
+    <p class="error">Podaj liczbę całkowitą.</p>
+  }
+  <label>Data wydania <input type="date" formControlName="dataWydania" [max]="today" /></label>
+  @if (form.controls.dataWydania.touched && form.controls.dataWydania.invalid) {
+    <p class="error">Podaj poprawną datę wydania, nie późniejszą niż dzisiaj.</p>
+  }
+  @if (error) { <p class="error" role="alert">{{ error }}</p> }
+  <button type="submit" [disabled]="saving">{{ saving ? 'Zapisywanie…' : editingBook ? 'Zapisz zmiany' : 'Dodaj książkę' }}</button>
+  @if (editingBook) {
+    <button type="button" [disabled]="saving" (click)="cancelled.emit()">Anuluj edycję</button>
+  }
+</form>
