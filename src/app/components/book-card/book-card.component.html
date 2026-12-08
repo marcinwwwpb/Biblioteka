@@ -1,1 +1,4 @@
-<p>book-card works!</p>
+<strong>{{ book.tytul }}</strong> — {{ book.autor.imie }} {{ book.autor.nazwisko }}
+({{ book.gatunek }}, ISBN: {{ book.isbn }})
+<button type="button" [disabled]="disabled" (click)="edit.emit(book)">Edytuj</button>
+<button type="button" [disabled]="disabled" (click)="remove.emit(book)">Usuń</button>

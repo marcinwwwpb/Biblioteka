@@ -1,7 +1,6 @@
 <app-book-form [book]="editingBook" (saved)="onSaved()" (cancelled)="editingBook = null" />
 <h2>Lista książek</h2>
-<label for="book-search">Szukaj po tytule lub autorze</label>
-<input id="book-search" type="search" [value]="search" (input)="search = $any($event.target).value" />
+<app-book-search [search]="search" (searchChange)="search = $event" />
 @switch (status) {
   @case ('loading') { <p>Ładowanie książek…</p> }
   @case ('error') {
@@ -17,9 +16,9 @@
       <ul>
         @for (book of filteredBooks; track book.id) {
           <li>
-            <strong>{{ book.tytul }}</strong> — {{ book.autor.imie }} {{ book.autor.nazwisko }} ({{ book.gatunek }}, ISBN: {{ book.isbn }})
-            <button type="button" [disabled]="deleting" (click)="editingBook = book">Edytuj</button>
-            <button type="button" [disabled]="deleting" (click)="bookToDelete = book; deleteError = ''">Usuń</button>
+            <app-book-card [book]="book" [disabled]="deleting"
+              (edit)="editingBook = $event"
+              (remove)="bookToDelete = $event; deleteError = ''" />
           </li>
         }
       </ul>

@@ -2,9 +2,11 @@ import { Component, inject } from '@angular/core';
 import { Book } from '../../models/book.model';
 import { BookService } from '../../services/book.service';
 import { BookForm } from '../book-form/book-form.component';
+import { BookCard } from '../book-card/book-card.component';
+import { BookSearch } from '../book-search/book-search.component';
 
 @Component({
-  imports: [BookForm],
+  imports: [BookForm, BookCard, BookSearch],
   selector: 'app-book-list',
   styleUrl: './book-list.component.css',
   templateUrl: './book-list.component.html',
