@@ -1,6 +1,15 @@
 <app-book-form [book]="editingBook" (saved)="onSaved()" (cancelled)="editingBook = null" />
 <h2>Lista książek</h2>
 <app-book-search [search]="search" (searchChange)="search = $event" />
+<label>Sortuj
+  <select [value]="sortBy" (change)="sortBy = $any($event.target).value">
+    <option value="tytul">Tytuł</option>
+    <option value="dataWydania">Data wydania</option>
+  </select>
+</label>
+<button type="button" (click)="sortDir = sortDir === 'asc' ? 'desc' : 'asc'">
+  {{ sortDir === 'asc' ? 'Rosnąco ↑' : 'Malejąco ↓' }}
+</button>
 @switch (status) {
   @case ('loading') { <p>Ładowanie książek…</p> }
   @case ('error') {
