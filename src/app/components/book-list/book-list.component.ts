@@ -17,6 +17,8 @@ export class BookList {
   editingBook: Book | null = null;
   bookToDelete: Book | null = null;
   search = '';
+  sortBy: 'tytul' | 'dataWydania' = 'tytul';
+  sortDir: 'asc' | 'desc' = 'asc';
   deleting = false;
   deleteError = '';
   status: 'loading' | 'ready' | 'error' = 'loading';
@@ -25,10 +27,15 @@ export class BookList {
 
   get filteredBooks(): Book[] {
     const query = this.search.trim().toLocaleLowerCase('pl');
-    return this.books.filter(book =>
-      [book.tytul, book.autor.imie, book.autor.nazwisko, `${book.autor.imie} ${book.autor.nazwisko}`]
-        .some(value => value.toLocaleLowerCase('pl').includes(query))
-    );
+    const dir = this.sortDir === 'asc' ? 1 : -1;
+    return this.books
+      .filter(book =>
+        [book.tytul, book.autor.imie, book.autor.nazwisko, `${book.autor.imie} ${book.autor.nazwisko}`]
+          .some(value => value.toLocaleLowerCase('pl').includes(query))
+      )
+      .sort((a, b) => this.sortBy === 'tytul'
+        ? a.tytul.localeCompare(b.tytul, 'pl') * dir
+        : (a.dataWydania.getTime() - b.dataWydania.getTime()) * dir);
   }
 
   onSaved(): void {
